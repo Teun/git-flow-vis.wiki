@@ -1,5 +1,3 @@
---- work in progress ---
-
 The git-fow-vis library was designed to be hosted inside Atlassian Stash, but I tried to keep all dependencies on Stash functionality pluggable. The library is called with an options objects. The default implementation for all options is suitable for Stash, but by overriding a few of them, you can run the library anywhere you like. In this tutorial, I'll show how to create a static HTML page showing a hardcoded set of commits.
 
 #### Dependencies
@@ -9,7 +7,9 @@ For the library to work, certain dependencies must already be loaded into the pa
     <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.6/d3.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.10.3/moment.min.js"></script>
 
-These three are fairly common, widely used libraries. They are needed for git-flow-vis to work. Then:
+These three are fairly common, widely used libraries. They are needed for git-flow-vis to work. 
+
+#### Basics
 
     <script src="https://cdn.rawgit.com/Teun/git-flow-vis/master/Vis/Web/Scripts/gitflow-visualize.js"></script>
 
@@ -30,6 +30,9 @@ The #drawhere div is the container for the whole graph. The content will be adde
 If you load the page now, it remains completely white and the script will log the following to the console:
 
     Current URL doesn't look like my stash page
+
+
+#### Using options
 
 When hosted inside Atlassian Stash, the library knows where to find the appropriate data. But in this case, we'll have to provide that data ourselves. You can do this by adding a `dataCallback` function in the options. Its signature should be like this:
 
