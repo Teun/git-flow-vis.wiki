@@ -78,5 +78,15 @@ A reference looks like this:
 Using these primitives, we can make a small hardcoded stand-alone example using 4 commits, 2 branches and a tag. It looks like this:
 
 
+As you can see, it needs a bit of styling, which you can do by adding some CSS to the page. Also, the sample contains commits that have parent IDs that are not part of the commit. When we scroll, the library will call `moreDataCallback` to load more commits. This will give a javascript error, so we'd better add a stub for that:
+
+    var moreDataCallback = function (from, done) {
+        done(from, null);
+    }
+    var options = {
+        dataCallback: dataCallback,
+        moreDataCallback: moreDataCallback
+    };
+
 
 Check out the code here and see the [working example here](https://rawgit.com/Teun/git-flow-vis/master/Examples/standalone.html).  
