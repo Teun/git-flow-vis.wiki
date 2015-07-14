@@ -79,4 +79,4 @@ Using these primitives, we can make a small hardcoded stand-alone example using 
 
 
 
-Check out the code here and see the working example here.  
+Check out the code here and see the [working example here](https://rawgit.com/Teun/git-flow-vis/master/Examples/standalone.html).  
